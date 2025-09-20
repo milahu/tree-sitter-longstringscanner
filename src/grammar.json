@@ -1,0 +1,60 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "longstringscanner",
+  "rules": {
+    "source_file": {
+      "type": "SYMBOL",
+      "name": "string"
+    },
+    "string": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "length_prefix",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_string_length_prefix"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "colon_separator",
+          "content": {
+            "type": "STRING",
+            "value": ":"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string_value"
+          }
+        }
+      ]
+    }
+  },
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "\\s"
+    }
+  ],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "_string_length_prefix"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "string_value"
+    }
+  ],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}
