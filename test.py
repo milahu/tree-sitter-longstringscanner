@@ -158,7 +158,22 @@ def main():
     STRING_LENGTH_PREFIX 51: lexer->lookahead = \xff
     """
 
-    tree = parser.parse(src)
+    # this fails because tree-sitter tries to decode utf8 text
+    # but the input is invalid utf8
+    # tree = parser.parse(src)
+    # fix: set encoding=None
+    # NOTE this requires https://github.com/tree-sitter/py-tree-sitter/pull/415
+    tree = parser.parse(src, encoding=None)
+
+    r"""
+    def source_cb(pos, _):
+        sys.stdout.flush()
+        print(f"source_cb: pos={pos}")
+        sys.stdout.flush()
+        return None if pos > 0 else src
+    tree = parser.parse(source_cb, encoding=None)
+    """
+
     print_tree(tree, src)
 
 if __name__ == "__main__":
